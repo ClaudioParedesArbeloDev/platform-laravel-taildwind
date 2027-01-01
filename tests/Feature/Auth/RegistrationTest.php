@@ -1,27 +1,42 @@
 <?php
 
-use App\Livewire\Auth\Register;
-use Livewire\Livewire;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+function registrationData(array $overrides = []): array
+{
+    return array_merge([
+        'name' => 'Ada',
+        'lastname' => 'Lovelace',
+        'address' => 'Calle Falsa 123',
+        'phone' => '123456789',
+        'email' => 'ada@example.com',
+        'dni' => '12345678',
+        'date_birth' => '1990-01-01',
+        'username' => 'ada',
+        'password' => 'secret-password',
+        'password_confirmation' => 'secret-password',
+    ], $overrides);
+}
 
 test('registration screen can be rendered', function () {
-    $response = $this->get('/register');
-
-    $response->assertStatus(200);
+    $this->get('/users/create')->assertOk();
 });
 
 test('new users can register', function () {
-    $response = Livewire::test(Register::class)
-        ->set('name', 'Test User')
-        ->set('email', 'test@example.com')
-        ->set('password', 'password')
-        ->set('password_confirmation', 'password')
-        ->call('register');
+    $response = $this->post('/users', registrationData());
 
-    $response
-        ->assertHasNoErrors()
-        ->assertRedirect(route('dashboard', absolute: false));
+    $response->assertSessionHasNoErrors()->assertRedirect(route('success'));
 
-    $this->assertAuthenticated();
+    $user = User::where('email', 'ada@example.com')->firstOrFail();
+    expect(Hash::check('secret-password', $user->password))->toBeTrue();
+});
+
+test('registration requires the password confirmation to match', function () {
+    $response = $this->post('/users', registrationData([
+        'password_confirmation' => 'something-else',
+    ]));
+
+    $response->assertSessionHasErrors('password');
+    expect(User::count())->toBe(0);
 });

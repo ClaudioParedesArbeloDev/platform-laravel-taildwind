@@ -18,6 +18,10 @@
   <a href="https://www.claudioparedes.site"><b>🌐 Ver en producción / Live site</b></a> · <a href="#-español">Español</a> · <a href="#-english">English</a>
 </p>
 
+<p align="center">
+  <img src="docs/portada.png" alt="Portada de la plataforma Code &amp; Lens" width="800" />
+</p>
+
 ---
 
 ## 🇪🇸 Español
