@@ -14,6 +14,9 @@
         </div>
         <div class="w-full p-8 lg:w-1/2">
             <h2 class="text-2xl font-semibold text-text-700 text-center">{{__('Welcome back!')}}</h2>
+            @if (session('error') || $errors->has('error'))
+                <p class="mt-4 text-sm text-center text-red-500">{{ session('error') ?? $errors->first('error') }}</p>
+            @endif
             <a href="{{route ('auth0-login')}}"  class="flex items-center justify-center mt-4 text-white rounded-lg shadow-md hover:bg-gray-100">
                 <div class="px-4 py-3">
                     <svg class="h-6 w-6" viewBox="0 0 40 40">

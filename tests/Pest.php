@@ -45,3 +45,19 @@ function something()
 {
     // ..
 }
+
+function registrationData(array $overrides = []): array
+{
+    return array_merge([
+        'name' => 'Ada',
+        'lastname' => 'Lovelace',
+        'address' => 'Calle Falsa 123',
+        'phone' => '123456789',
+        'email' => 'ada@example.com',
+        'dni' => '12345678',
+        'date_birth' => '1990-01-01',
+        'username' => 'ada',
+        'password' => 'secret-password',
+        'password_confirmation' => 'secret-password',
+    ], $overrides);
+}
