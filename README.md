@@ -7,7 +7,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/PHP_8.2-777BB4?style=for-the-badge&logo=php&logoColor=white" />
   <img src="https://img.shields.io/badge/Laravel_12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
-  <img src="https://img.shields.io/badge/Livewire-FB70A9?style=for-the-badge&logo=livewire&logoColor=white" />
   <img src="https://img.shields.io/badge/Tailwind_CSS_4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
   <img src="https://img.shields.io/badge/Mercado_Pago-00B1EA?style=for-the-badge&logo=mercadopago&logoColor=white" />
@@ -15,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.claudioparedes.site"><b>🌐 Ver en producción / Live site</b></a> · <a href="#-español">Español</a> · <a href="#-english">English</a>
+  <a href="https://www.claudioparedes.site"><b>🌐 Sitio actual / Current site</b></a> · <a href="#-español">Español</a> · <a href="#-english">English</a>
 </p>
 
 <p align="center">
@@ -28,7 +27,9 @@
 
 ### Qué es
 
-La plataforma principal de **Code & Lens Solutions**: un sitio donde se venden y dictan cursos de programación, fotografía y cine, con aula virtual para alumnos y docentes, blog con comunidad y una tienda donde se comercializan las apps de la empresa. Está en producción con alumnos reales.
+La plataforma principal de **Code & Lens Solutions**: un sitio donde se venden y dictan cursos de programación, fotografía y cine, con aula virtual para alumnos y docentes, blog con comunidad y una tienda donde se comercializan las apps de la empresa. La plataforma está en producción con alumnos reales.
+
+> Este repositorio es una versión anterior: el sitio actual corre otro código. La captura es del sitio actual.
 
 ### Funcionalidades
 
@@ -50,10 +51,10 @@ La plataforma principal de **Code & Lens Solutions**: un sitio donde se venden y
 - Dashboard de admin, usuarios, ventas.
 
 **Otros**
-- Login propio + **Auth0**, registro, verificación de email y recuperación de contraseña (Livewire).
+- Login propio + **Auth0**, registro y recuperación de contraseña.
 - Sitio bilingüe **español / inglés** (cambio de idioma por cookie).
 - Tema claro/oscuro.
-- CI con GitHub Actions (tests y lint).
+- Tests con Pest (`php artisan test`) y CI con GitHub Actions (tests y lint).
 
 ### Instalación
 
@@ -62,13 +63,13 @@ git clone https://github.com/ClaudioParedesArbeloDev/platform-laravel-taildwind.
 cd platform-laravel-taildwind
 composer install
 npm install
-# crear .env (base de datos, Mercado Pago, Auth0)
+cp .env.example .env    # completar base de datos, Mercado Pago y Auth0
 php artisan key:generate
 php artisan migrate --seed
 composer run dev        # servidor, cola, logs y Vite
 ```
 
-El repo no incluye `.env`: crearlo con la configuración estándar de Laravel más las credenciales de Mercado Pago y Auth0.
+`.env.example` lista las variables necesarias. Las credenciales de Mercado Pago y Auth0 son propias de cada instalación.
 
 ---
 
@@ -76,7 +77,9 @@ El repo no incluye `.env`: crearlo con la configuración estándar de Laravel m�
 
 ### What it is
 
-The main platform of **Code & Lens Solutions**: a site to sell and teach programming, photography and film courses, with a virtual classroom for students and teachers, a community blog, and a store for the company's own apps. It runs in production with real students.
+The main platform of **Code & Lens Solutions**: a site to sell and teach programming, photography and film courses, with a virtual classroom for students and teachers, a community blog, and a store for the company's own apps. The platform runs in production with real students.
+
+> This repository is an earlier version: the current site runs different code. The screenshot shows the current site.
 
 ### Features
 
@@ -85,20 +88,20 @@ The main platform of **Code & Lens Solutions**: a site to sell and teach program
 - **Community blog** with comments and likes; user profiles with avatars.
 - **Software store:** apps with optional add-ons, Mercado Pago checkout and a "My apps" library.
 - **Admin dashboard:** users and sales.
-- **Auth:** email/password + **Auth0**, email verification and password reset (Livewire).
-- **Bilingual** Spanish/English UI, light/dark theme, GitHub Actions CI.
+- **Auth:** email/password + **Auth0**, registration and password reset.
+- **Bilingual** Spanish/English UI, light/dark theme, Pest tests and GitHub Actions CI.
 
 ### Setup
 
 ```bash
 composer install && npm install
-# create .env, then
+cp .env.example .env    # fill in database, Mercado Pago and Auth0
 php artisan key:generate
 php artisan migrate --seed
 composer run dev
 ```
 
-The repo ships without `.env`: create one with the standard Laravel settings plus Mercado Pago and Auth0 credentials.
+`.env.example` lists the variables you need. Mercado Pago and Auth0 credentials are per installation.
 
 ---
 
