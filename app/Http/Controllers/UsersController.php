@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Role;
+use App\Support\SafeRedirect;
 
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
@@ -109,7 +110,7 @@ class UsersController extends Controller
             $user->roles()->attach($role);
         }
         session()->flash('success', __('User registered successfully!'));
-        return redirect()->intended($request->input('redirect', route('success')));
+        return redirect()->intended(SafeRedirect::to($request, $request->input('redirect'), route('success')));
     }
 
 

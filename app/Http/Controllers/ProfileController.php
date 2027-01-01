@@ -24,7 +24,7 @@ class ProfileController extends Controller
     {
         $user = auth()->user();
 
-        $request->validate([
+        $rules = [
             'name' => 'required|string|max:255',
             'lastname' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:255',
@@ -32,6 +32,16 @@ class ProfileController extends Controller
             'username' => 'required|string|max:255|unique:users,username,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ];
+
+        // Accounts created through Auth0 have no local password to confirm.
+        if ($user->password) {
+            $rules['current_password'] = ['exclude_without:password', 'required', 'current_password'];
+        }
+
+        $request->validate($rules, [
+            'current_password.required' => 'Ingresá tu contraseña actual para cambiarla.',
+            'current_password.current_password' => 'La contraseña actual no es correcta.',
         ]);
 
         $user->update([

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Support\SafeRedirect;
 
 class LoginController extends Controller
 {
@@ -20,7 +21,7 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             request()->session()->regenerate();
        
-            return redirect()->intended($request->input('redirect', route('dashboard')));
+            return redirect()->intended(SafeRedirect::to($request, $request->input('redirect'), route('dashboard')));
         }
     
         

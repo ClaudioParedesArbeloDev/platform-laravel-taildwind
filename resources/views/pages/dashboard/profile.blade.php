@@ -103,6 +103,17 @@
                 <p class="text-xs text-text-500 mb-4">{{ __('Leave these fields blank to keep your current password.') }}</p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                    @if ($user->password)
+                    <div class="sm:col-span-2">
+                        <label for="current_password" class="text-sm font-medium block mb-1">{{ __('Current Password') }}</label>
+                        <input id="current_password" type="password" name="current_password" autocomplete="current-password"
+                            class="w-full bg-background-300 text-text-900 p-2.5 rounded-lg border border-variant-100 focus:outline-hidden focus:border-accent-900 transition-colors duration-300 @error('current_password') border-red-500 @enderror">
+                        @error('current_password')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    @endif
+
                     <div>
                         <label for="password" class="text-sm font-medium block mb-1">{{ __('New password') }}</label>
                         <input id="password" type="password" name="password"
