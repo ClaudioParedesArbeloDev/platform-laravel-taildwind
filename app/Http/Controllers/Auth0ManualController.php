@@ -50,7 +50,11 @@ class Auth0ManualController extends Controller
             ->get("https://" . env('AUTH0_DOMAIN') . "/userinfo")
             ->json();
 
-        
+        // Accounts are matched by email, so only trust one that Auth0 has verified.
+        if (empty($userInfo['email']) || ! filter_var($userInfo['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            return redirect('/login')->with('error', 'Tu email no está verificado. Confirmalo desde el correo que te llegó y volvé a intentar.');
+        }
+
         $user = User::updateOrCreate(
             ['email' => $userInfo['email']],
             [
